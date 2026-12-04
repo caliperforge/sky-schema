@@ -1,0 +1,19 @@
+{
+  "schema_version": 0,
+  "id": "ZTF26abcetns",
+  "lane": "far",
+  "source": "fink",
+  "ra": 210.9104,
+  "dec": 54.3117,
+  "t_first": "2026-11-01T02:20:00Z",
+  "t_last": "2026-11-04T03:05:00Z",
+  "n_obs": 6,
+  "mag": 18.7,
+  "labels": [
+    { "broker": "fink", "label": "sn", "raw": "SN candidate", "score": 0.88, "at": "2026-11-04T09:00:00Z" }
+  ],
+  "days_watched": 3.03,
+  "truth": { "name": "2026abc", "type": "SN Ia", "classified_at": "2026-11-03T18:00:00Z" },
+  "contested": false,
+  "via": "tns"
+}

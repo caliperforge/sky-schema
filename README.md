@@ -6,10 +6,12 @@ The one record shape shared by CaliperForge's sky products: [neo-watch](https://
 
 - `fixtures/near.json`: a confirmation-page candidate as the poller writes it, before the nightly job fills `urgency` and `motion`.
 - `fixtures/far.json`: a contested transient with three broker labels and no name yet.
+- `fixtures/far-tns.json`: a classified transient found by a TNS position lookup (`via: "tns"`).
+- `fixtures/invalid/near-via.json`: `near.json` plus `via`, which the schema must reject.
 
 Rules:
 - Positions are degrees, ICRS. Times are UTC, ISO 8601.
-- A near record never carries `labels`, `truth` or `verdict`; a far record never carries `score`, `arc_days`, `outcome` or `stations`. The schema enforces both.
+- A near record never carries `labels`, `truth`, `verdict` or `via`; a far record never carries `score`, `arc_days`, `outcome` or `stations`. The schema enforces both.
 - `schema_version` is bumped only when a consumer must change; adding an optional field is not a bump.
 
 Check locally:
@@ -17,4 +19,10 @@ Check locally:
 ```
 pip install check-jsonschema
 check-jsonschema --schemafile schema/object.json fixtures/*.json
+```
+
+This one must fail:
+
+```
+check-jsonschema --schemafile schema/object.json fixtures/invalid/near-via.json
 ```
