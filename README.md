@@ -7,7 +7,13 @@ The one record shape shared by CaliperForge's sky products: [neo-watch](https://
 - `fixtures/near.json`: a confirmation-page candidate as the poller writes it, before the nightly job fills `urgency` and `motion`.
 - `fixtures/far.json`: a contested transient with three broker labels and no name yet.
 - `fixtures/far-tns.json`: a classified transient found by a TNS position lookup (`via: "tns"`).
+- `fixtures/far-latest.json`: `far.json` plus a full `latest` detection from fink.
+- `fixtures/far-latest-null.json`: `far.json` plus `latest: null`.
 - `fixtures/invalid/near-via.json`: `near.json` plus `via`, which the schema must reject.
+- `fixtures/invalid/far-latest-missing-mjd.json`: `far-latest.json` without `latest.mjd`, which the schema must reject.
+- `fixtures/invalid/far-latest-extra.json`: `far-latest.json` plus `latest.ra`, which the schema must reject.
+- `fixtures/invalid/far-latest-band.json`: `far-latest.json` with `latest.band: "V"`, which the schema must reject.
+- `fixtures/invalid/far-latest-broker.json`: `far-latest.json` with `latest.broker: "lasair"`, which the schema must reject.
 
 Rules:
 - Positions are degrees, ICRS. Times are UTC, ISO 8601.
@@ -21,8 +27,10 @@ pip install check-jsonschema
 check-jsonschema --schemafile schema/object.json fixtures/*.json
 ```
 
-This one must fail:
+Each of these must fail, one run per file:
 
 ```
-check-jsonschema --schemafile schema/object.json fixtures/invalid/near-via.json
+for f in fixtures/invalid/*.json; do
+  check-jsonschema --schemafile schema/object.json "$f" && echo "should have failed: $f"
+done
 ```
