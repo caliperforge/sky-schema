@@ -9,11 +9,13 @@ The one record shape shared by CaliperForge's sky products: [neo-watch](https://
 - `fixtures/far-tns.json`: a classified transient found by a TNS position lookup (`via: "tns"`).
 - `fixtures/far-latest.json`: `far.json` plus a full `latest` detection from fink.
 - `fixtures/far-latest-null.json`: `far.json` plus `latest: null`.
+- `fixtures/far-template.json`: `far.json` plus the v11.2 template fields and DiaSource `reliability`.
 - `fixtures/invalid/near-via.json`: `near.json` plus `via`, which the schema must reject.
 - `fixtures/invalid/far-latest-missing-mjd.json`: `far-latest.json` without `latest.mjd`, which the schema must reject.
 - `fixtures/invalid/far-latest-extra.json`: `far-latest.json` plus `latest.ra`, which the schema must reject.
 - `fixtures/invalid/far-latest-band.json`: `far-latest.json` with `latest.band: "V"`, which the schema must reject.
 - `fixtures/invalid/far-latest-broker.json`: `far-latest.json` with `latest.broker: "lasair"`, which the schema must reject.
+- `fixtures/invalid/far-template-reliability.json`: `far-template.json` with `reliability: 1.5`, which the schema must reject.
 
 Rules:
 - Positions are degrees, ICRS. Times are UTC, ISO 8601.
